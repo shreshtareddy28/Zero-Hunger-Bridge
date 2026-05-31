@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-primary: #059669; /* Emerald 600 */
+    --brand-dark: #064e3b;    /* Emerald 900 */
+    --bg-main: #fcfcfc;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --border-soft: #f3f4f6;
+    --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 2px 8px -1px rgba(0, 0, 0, 0.02);
+  }
+
+  * {
+    box-sizing: border-box;
+    @apply border-gray-100;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.011em;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tight font-bold;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  .leaflet-container {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    border-radius: 1.5rem;
+  }
+}
+
+@layer components {
+  /* Premium Buttons */
+  .btn-primary {
+    @apply bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-6 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-emerald-200/50 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-gray-700 font-semibold py-2.5 px-6 rounded-2xl border border-gray-200 transition-all duration-300 shadow-sm hover:-translate-y-0.5 flex items-center justify-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold py-2.5 px-6 rounded-2xl transition-all duration-300 border border-rose-100 hover:-translate-y-0.5 flex items-center justify-center gap-2;
+  }
+
+  .btn-donor {
+    @apply bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-6 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-indigo-200/50 hover:-translate-y-0.5 items-center justify-center gap-2;
+  }
+
+  .btn-delivery {
+    @apply bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-6 rounded-2xl transition-all duration-300 shadow-sm hover:-translate-y-0.5 items-center justify-center gap-2;
+  }
+
+  /* Minimalist Input */
+  .input-field {
+    @apply w-full border border-gray-200 rounded-2xl px-5 py-3.5 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-50 focus:border-emerald-500 transition-all duration-300 bg-white/50 backdrop-blur-sm placeholder-gray-400;
+  }
+
+  /* Minimalist Card */
+  .card {
+    background-color: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    @apply transition-all duration-300;
+  }
+  
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-md border-emerald-100/50;
+  }
+
+  /* Clean Badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider;
+  }
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  @apply bg-white/70 backdrop-blur-xl border border-white/20;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
